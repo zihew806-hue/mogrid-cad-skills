@@ -48,6 +48,22 @@ mkdir -p ~/.codex/skills && cp -r skills/* ~/.codex/skills/
 
 Then just ask, for example: *"Use the parametric-parts skill to draw a flange plate: OD 160 mm, bore Ø60, 6× Ø14 holes on PCD 130, thickness 16. Generate the DXF."*
 
+## MCP Server — the execution hand
+
+Skills are the instruction manual （说明书）; the bundled
+**[MoGrid CAD MCP server](mcp-server/README.md)** is the execution hand
+（执行手）. Instead of writing ezdxf code from scratch, your agent calls
+tools directly:
+
+- `draw_flange` — flange plate DXF from OD / bore / PCD / hole parameters
+- `draw_stepped_shaft` — stepped shaft DXF from `[diameter, length]` segments
+- `draw_bracket_plate` — 4-hole bracket plate DXF
+- `check_drawing` — layers, entity/dimension counts, closed profiles, audit
+
+Same drawing standard as the skills (R2010, mm, standard layers, CJK-safe
+text), 100% local. Install and Claude Code / Codex / Cursor config:
+[mcp-server/README.md](mcp-server/README.md).
+
 ## Part of the MoGrid family
 
 MoGrid builds small, single-purpose, local-first tools that are free and unlimited:
