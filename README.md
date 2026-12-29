@@ -1,5 +1,11 @@
 # MoGrid CAD Skills
 
+![MCP Compatible](https://img.shields.io/badge/MCP-Compatible-blue) ![Agensi Live](https://img.shields.io/badge/Agensi-5_Skills_Live-purple) ![License](https://img.shields.io/badge/License-MIT-lightgrey)
+
+> 让机械工程师用自然语言驱动 AI Agent 完成 AutoCAD 绘图、DXF 生成、参数化零件与图纸检查——把工程意图变成可制造的 CAD 文件。
+>
+> **30 秒开始：** 克隆本仓库 → 把 `skills/` 复制到你的 Agent 技能目录（见 Install）→ 直接说：“生成法兰盘 DXF，外径120、内径60、厚12，6个M8孔在100分度圆均布，并检查标注遗漏。”
+
 给 AI 编程 Agent 的工程制图与 CAD 自动化技能包 — 开源免费，MoGrid 出品。
 
 **Agent skills for engineering drawing and CAD automation.** MoGrid CAD Skills teaches AI coding agents (Claude Code, Codex, Cursor, Antigravity, and any tool that reads `SKILL.md` files) how to produce correct, checkable 2D engineering drawings: AutoCAD command workflows, DXF generation with Python/ezdxf, parametric common parts, and drawing self-checks.
@@ -16,6 +22,24 @@ Generic skill collections teach agents to code. This pack teaches them to *draw*
 | [`drawing-check`](skills/drawing-check/SKILL.md) | Pre-delivery drawing self-check: dimension completeness, layers/lineweights, title block, scale, plot setup, report format | "Check this drawing", "is this DWG ready to submit?" |
 
 Every skill ships with YAML frontmatter (`name` / `description` with trigger conditions), concrete steps, a **Do not** list of known failure modes, and acceptance criteria the agent must verify before claiming the drawing is done.
+
+## Also on Agensi — 5 skills live
+
+Prefer one-click install? Five MoGrid skills are live on [Agensi](https://agensi.io) (search “MoGrid”):
+
+- **MoGrid Parametric Parts** — flanges & stepped shafts: https://agensi.io/skills/mogrid-parametric-parts-flanges-stepped-shafts
+- **MoGrid DXF Generation** — correct 2D DXF with Python/ezdxf: https://agensi.io/skills/mogrid-dxf-generation-correct-2d-dxf-with-python-ezdxf
+- **MoGrid AutoCAD Drawing**, **MoGrid Drawing Check**, and **MoGrid Remote Agent** — search “MoGrid” on Agensi.
+
+Same free core as this repo; Agensi is just another install channel.
+
+## 30-second example
+
+**You:** “Draw a flange plate: OD 120 mm, bore Ø60, thickness 12, 6× M8 holes on PCD 100. Export DXF and check for missing dimensions.”
+
+**Agent (parametric-parts + dxf-generation + drawing-check):** generates the DXF, then reports hole count/diameter/PCD and inner/outer dimension completeness, and flags what still needs your confirmation (material, tolerance grade, surface finish) before manufacturing release.
+
+**You:** “Thickness 16, holes M10, regenerate.” — parameters update, everything else stays put.
 
 ## Install
 
@@ -84,6 +108,16 @@ The free pack covers general 2D mechanical drawing. Planned Pro packs go vertica
 - **BIM family parameters** — parametric family tables and type catalogs
 
 Star/watch this repo to get notified when the first Pro pack ships.
+
+## FAQ
+
+**I don't write scripts. Can I use this?** Yes — describe sizes and requirements in natural language; the agent picks the skill/MCP tool. You verify parameters and the drawing-check report.
+
+**Can drawing-check replace professional review / GB sign-off?** No. It is a pre-delivery self-check for common omissions and consistency issues. Formal release still needs an engineer.
+
+**Repo vs Agensi — what's the difference?** Same capability base. This repo is Skills + CAD MCP for local agents; Agensi is the one-click install channel.
+
+**Unsupported part or CAD version issue?** Open an issue with reproduction parameters (desensitized) and your CAD/agent versions.
 
 ## License
 
